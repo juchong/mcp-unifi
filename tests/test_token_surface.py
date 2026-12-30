@@ -420,7 +420,7 @@ def test_tool_title_spells_acronyms() -> None:
 async def test_every_tool_sets_its_own_title(server: FastMCP) -> None:
     """Set on the tool, not left to FastMCP's ``str.title()`` fallback."""
     tools = await server.list_tools()
-    assert len(tools) == 147
+    assert len(tools) == 149
     missing = sorted(t.name for t in tools if not t.title)
     assert missing == []
     wrong = sorted(t.name for t in tools if t.title != tool_title(t.name))
@@ -590,6 +590,8 @@ CASES: list[tuple[str, dict[str, Any], str, Any, Any]] = [
         100,
         101,
     ),
+    ("set_chime_ring", {"chime_id": "abc", "dry_run": True}, "volume", 0, 101),
+    ("set_chime_ring", {"chime_id": "abc", "dry_run": True}, "repeat_times", 6, 7),
     ("set_motion_sensitivity", {"camera_id": "abc", "dry_run": True}, "sensitivity", 0, -1),
     (
         "provision_camera",
@@ -699,6 +701,8 @@ def test_each_bound_matches_the_limit_its_tool_body_checks() -> None:
     assert _bounds(params.LookbackHours) == (1, access_mod.MAX_HOURS_BACK)
     assert _bounds(params.ResultLimit) == (1, protect_mod.MAX_LIMIT)
     assert _bounds(params.ResultLimit) == (1, access_mod.MAX_LIMIT)
+    assert _bounds(params.ChimeVolume) == (0, 100)
+    assert _bounds(params.ChimeRepeats) == (1, 6)
     assert _bounds(params.PrefixId) == (-1, ipv6._PREFIX_ID_MAX)
     assert _bounds(params.VlanId) == (2, 4094)
     assert _bounds(params.RouteDistance) == (1, 255)

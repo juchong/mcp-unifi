@@ -160,6 +160,10 @@ NonNegativeDays = Annotated[int, Field(ge=0)]
 # Protect motion sensitivity.
 MotionSensitivity = Annotated[int, Field(ge=0, le=100)]
 
+# Protect chime ring settings, per doorbell.
+ChimeVolume = Annotated[int, Field(ge=0, le=100)]
+ChimeRepeats = Annotated[int, Field(ge=1, le=6)]
+
 # Protect recording modes and smart-detection types.
 RecordingMode = Literal["always", "motion", "never"]
 SmartDetectType = Literal["person", "vehicle", "animal", "package"]
@@ -179,6 +183,8 @@ __all__ = [
     "BoundedText",
     "BoundedYaml",
     "ChannelWidth",
+    "ChimeRepeats",
+    "ChimeVolume",
     "CredentialTypeFilter",
     "FirewallGroupType",
     "FoldLower",

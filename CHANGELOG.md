@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Chimes** (Protect). `list_chimes` shows each chime's ring settings and, on the internal API, the ringtones. `set_chime_ring` sets the ringtone, volume and repeats for one paired doorbell or all of them. Not tested on a real console.
+
 ## [0.37.0] - 2026-12-29
 
 > **A reliability release.** A failed read no longer looks like "nothing there", a change that was cut off finishes or rolls back, and secrets nobody has listed yet are hidden. Tested against the simulator and mocked controllers; only read calls and secret hiding have been checked on a real console, with 0.36.2.
